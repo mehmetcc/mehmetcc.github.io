@@ -8,6 +8,7 @@
 
 - [Home](https://mehmetcan.io/): Latest posts and blog index.
 - [Categories](https://mehmetcan.io/categories): Browse posts by tag/category.
+- [Creatures](https://mehmetcan.io/creatures/): A 2003-style indie web pet sanctuary (interactive side project).
 - [RSS Feed](https://mehmetcan.io/rss.xml): Full RSS feed of published posts.
 - [Sitemap](https://mehmetcan.io/sitemap.xml): XML sitemap of all pages.
 

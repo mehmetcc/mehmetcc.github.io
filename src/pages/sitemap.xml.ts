@@ -11,6 +11,12 @@ const encodePath = (path: string) =>
 
 const toLastmod = (date: Date) => date.toISOString().split("T")[0];
 
+// Pages served from other repos on this domain (GitHub Pages project sites).
+// Bump lastmod here when the sub-site is redeployed.
+const extraPages: { loc: string; lastmod: string }[] = [
+  { loc: "/creatures/", lastmod: "2026-12-12" },
+];
+
 export const GET: APIRoute = async () => {
   const posts = await getCollection("posts");
   const sortedPosts = [...posts].sort(
@@ -36,6 +42,9 @@ export const GET: APIRoute = async () => {
 
   // Add category index page
   entries.push({ loc: "/categories", lastmod: siteLastmod });
+
+  // Add pages hosted outside this repo
+  entries.push(...extraPages);
 
   // Add individual tag pages
   tags.forEach((tag) => {
