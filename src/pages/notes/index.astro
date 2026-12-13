@@ -4,7 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import { config } from "../../config";
 
 const notes = (await getCollection("notes")).sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+  (a, b) => a.data.pubDate.getTime() - b.data.pubDate.getTime(),
 );
 
 const notesByYear = new Map<number, (typeof notes)[number][]>();
