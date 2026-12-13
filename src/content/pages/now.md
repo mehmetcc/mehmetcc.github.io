@@ -29,7 +29,7 @@ throat.
 
 ## Building
 
-So I went looking for people who miss it. I built
+So I went looking for people who miss that particular era. I built
 [creatures](https://mehmetcan.io/creatures/), a Club Penguin-like game, and
 started this now page. I also want to write a post about all of it, including
 the [IndieWeb](https://indieweb.org/) side of things.
