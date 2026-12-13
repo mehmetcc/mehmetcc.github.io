@@ -1,0 +1,187 @@
+---
+interface Props {
+  url: string;
+}
+
+const { url } = Astro.props;
+
+const match = url.match(/status\/(\d+)/);
+const tweetId = match?.[1] ?? "";
+
+let fallbackHtml = `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+try {
+  const oembedUrl = `https://publish.twitter.com/oembed?url=${encodeURIComponent(url)}&omit_script=true`;
+  const res = await fetch(oembedUrl);
+  if (res.ok) {
+    const data = await res.json();
+    if (typeof data.html === "string") {
+      fallbackHtml = data.html;
+    }
+  }
+} catch {
+  // Keep link fallback if oEmbed is unreachable during build
+}
+---
+
+<div class="tweet-embed" data-tweet-id={tweetId}>
+  <div class="tweet-fallback" set:html={fallbackHtml} />
+</div>
+
+<script>
+  type TwttrWidgets = {
+    createTweet: (
+      id: string,
+      el: HTMLElement,
+      options?: Record<string, unknown>,
+    ) => Promise<HTMLElement | undefined>;
+  };
+
+  declare global {
+    interface Window {
+      twttr?: {
+        widgets?: TwttrWidgets;
+        ready?: (cb: (twttr: { widgets: TwttrWidgets }) => void) => void;
+      };
+      __twttrWidgetsPromise?: Promise<TwttrWidgets>;
+    }
+  }
+
+  function loadTwitterWidgets(): Promise<TwttrWidgets> {
+    if (window.twttr?.widgets) {
+      return Promise.resolve(window.twttr.widgets);
+    }
+    if (window.__twttrWidgetsPromise) {
+      return window.__twttrWidgetsPromise;
+    }
+
+    window.__twttrWidgetsPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://platform.x.com/widgets.js";
+      script.async = true;
+      script.charset = "utf-8";
+      script.onload = () => {
+        if (window.twttr?.ready) {
+          window.twttr.ready((twttr) => resolve(twttr.widgets));
+        } else if (window.twttr?.widgets) {
+          resolve(window.twttr.widgets);
+        } else {
+          reject(new Error("Twitter widgets failed to initialize"));
+        }
+      };
+      script.onerror = () => reject(new Error("Failed to load widgets.js"));
+      document.head.appendChild(script);
+    });
+
+    return window.__twttrWidgetsPromise;
+  }
+
+  function getTheme(): "light" | "dark" {
+    return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  }
+
+  async function renderAllTweets() {
+    const containers = document.querySelectorAll<HTMLElement>(".tweet-embed[data-tweet-id]");
+    if (!containers.length) return;
+
+    let widgets: TwttrWidgets;
+    try {
+      widgets = await loadTwitterWidgets();
+    } catch {
+      return;
+    }
+
+    const theme = getTheme();
+
+    await Promise.all(
+      Array.from(containers).map(async (container) => {
+        const tweetId = container.dataset.tweetId;
+        if (!tweetId || container.dataset.renderedTheme === theme) return;
+
+        container.dataset.renderedTheme = theme;
+
+        const target = document.createElement("div");
+        target.className = "tweet-frame";
+        const rendered = await widgets.createTweet(tweetId, target, {
+          theme,
+          dnt: true,
+          align: "center",
+        });
+
+        if (rendered) {
+          container.replaceChildren(target);
+        }
+      }),
+    );
+  }
+
+  renderAllTweets();
+
+  const observer = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.attributeName === "data-theme") {
+        renderAllTweets();
+        break;
+      }
+    }
+  });
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+</script>
+
+<style>
+  .tweet-embed {
+    margin: 1.5rem auto;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background: transparent;
+  }
+
+  .tweet-embed :global(.tweet-frame) {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background: transparent;
+  }
+
+  .tweet-embed :global(.twitter-tweet-rendered) {
+    margin: 0 auto !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background: transparent !important;
+  }
+
+  .tweet-embed :global(iframe) {
+    border-radius: 12px !important;
+    color-scheme: normal !important;
+    background: transparent !important;
+  }
+
+  .tweet-fallback {
+    width: 100%;
+  }
+
+  .tweet-fallback :global(blockquote.twitter-tweet) {
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--color-gray-medium);
+    border-left: 1px solid var(--color-gray-medium);
+    border-radius: 6px;
+    background-color: var(--color-surface);
+    color: var(--color-black);
+    font-style: normal;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .tweet-fallback :global(blockquote.twitter-tweet p) {
+    margin-bottom: 0.75rem;
+  }
+
+  .tweet-fallback :global(blockquote.twitter-tweet a) {
+    color: var(--color-gray-dark);
+    text-decoration: underline;
+  }
+</style>
