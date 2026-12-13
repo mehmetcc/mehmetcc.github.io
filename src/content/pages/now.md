@@ -11,6 +11,9 @@ some seriously indulgent, stupendously drama-driven coming-of-age TV shows,
 notably
 [Friday Night Lights](<https://en.wikipedia.org/wiki/Friday_Night_Lights_(TV_series)>)
 and [One Tree Hill](<https://en.wikipedia.org/wiki/One_Tree_Hill_(TV_series)>).
+I'm old enough to remember listening to nu-metal when it was mainstream, and
+people LOVED shitting on those bands, most notably Creed and Korn. But come to
+think of it, they were miles better than today's mainstream pop.
 
 ## Missing the early internet
 
