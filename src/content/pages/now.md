@@ -31,8 +31,9 @@ throat.
 
 So I went looking for people who miss that particular era. I built
 [creatures](https://mehmetcan.io/creatures/), a Club Penguin-like game, and
-started this now page. I also want to write a post about all of it, including
-the [IndieWeb](https://indieweb.org/) side of things.
+started this now page. I also turned all of it into a post, the
+[IndieWeb](https://indieweb.org/) side included:
+[The Internet Is Dead! Long Live the Internet!](/posts/the-internet-is-dead-long-live-the-internet/).
 
 Running a site in the early 2000s took technical skill: if you were serious, you
 learned JavaScript and PHP (I learned PHP at 11 because of this), and hosting
