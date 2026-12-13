@@ -9,8 +9,8 @@ import remarkMath from "remark-math";
 export default defineConfig({
   site: "https://mehmetcan.io",
   redirects: {
-    "/categories/Data Structures": "/categories/data-structures",
-    "/categories/Bloom Filters": "/categories/bloom-filters",
+    "/categories/Data Structures": "/categories/data-structures/",
+    "/categories/Bloom Filters": "/categories/bloom-filters/",
   },
   integrations: [
     expressiveCode({

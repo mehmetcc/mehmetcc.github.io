@@ -15,7 +15,7 @@ const uniqueTags = [...new Set(allTags)];
     <div class="tag-list">
       {uniqueTags.map((tag, index) => (
         <>
-          <a href={`/categories/${tagToSlug(tag)}`}>{tag}</a>
+          <a href={`/categories/${tagToSlug(tag)}/`}>{tag}</a>
           {index < uniqueTags.length - 1 && ' · '}
         </>
       ))}

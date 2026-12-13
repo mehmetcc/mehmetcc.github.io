@@ -44,11 +44,11 @@ export const GET: APIRoute = async () => {
 
   // Add pagination pages for the index
   for (let i = 2; i <= totalPages; i++) {
-    entries.push({ loc: `/${i}`, lastmod: siteLastmod });
+    entries.push({ loc: `/${i}/`, lastmod: siteLastmod });
   }
 
   // Add category index page
-  entries.push({ loc: "/categories", lastmod: siteLastmod });
+  entries.push({ loc: "/categories/", lastmod: siteLastmod });
 
   // Add pages hosted outside this repo
   entries.push(...extraPages);
@@ -88,14 +88,14 @@ export const GET: APIRoute = async () => {
     const tagLastmod = toLastmod(tagPosts[0]?.data.pubDate ?? latestPostDate);
 
     entries.push({
-      loc: encodePath(`/categories/${tagToSlug(tag)}`),
+      loc: encodePath(`/categories/${tagToSlug(tag)}/`),
       lastmod: tagLastmod,
     });
 
     const tagPages = Math.ceil(tagPosts.length / postsPerPage);
     for (let i = 2; i <= tagPages; i++) {
       entries.push({
-        loc: encodePath(`/categories/${tagToSlug(tag)}/${i}`),
+        loc: encodePath(`/categories/${tagToSlug(tag)}/${i}/`),
         lastmod: tagLastmod,
       });
     }
@@ -104,7 +104,7 @@ export const GET: APIRoute = async () => {
   // Add post URLs
   sortedPosts.forEach((post) => {
     entries.push({
-      loc: encodePath(`/posts/${post.slug}`),
+      loc: encodePath(`/posts/${post.slug}/`),
       lastmod: toLastmod(post.data.pubDate),
     });
   });
