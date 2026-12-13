@@ -34,11 +34,20 @@ export const config = {
     darkLabel: "Switch to light mode",
   },
 
+  // Notes (short personal notes)
+  notes: {
+    title: "Notes",
+    description:
+      "Short notes to myself: fixes, configs, and things I don't want to relearn.",
+    empty: "No notes yet.",
+  },
+
   // Navigation labels
   navigation: {
     previous: "Previous",
     next: "Next",
     readMore: "Read more",
     returnBack: "Return back",
+    now: "Now",
   },
 };

@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await post.render();
 
-const canonicalURL = new URL(`/posts/${post.slug}`, config.site.url);
+const canonicalURL = new URL(`/posts/${post.slug}/`, config.site.url);
 const pubDateISO = post.data.pubDate.toISOString();
 ---
 
@@ -42,7 +42,7 @@ const pubDateISO = post.data.pubDate.toISOString();
           <div class="post-tags">
             {post.data.tags.map((tag, index) => (
               <>
-                <a href={`/categories/${tagToSlug(tag)}`}>{tag}</a>
+                <a href={`/categories/${tagToSlug(tag)}/`}>{tag}</a>
                 {index < post.data.tags.length - 1 && " · "}
               </>
             ))}
