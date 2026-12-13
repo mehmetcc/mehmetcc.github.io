@@ -4,8 +4,9 @@ description: "What I'm up to right now."
 updated: 2026-12-13
 ---
 
-I've been getting into late-'90s and early-2000s aesthetics, mostly through
-coming-of-age shows like
+I've been delving more and more into late-1990s, early-2000s aesthetics, after
+getting into some seriously indulgent, stupendously drama-driven coming-of-age TV
+shows from that era, notably
 [Friday Night Lights](<https://en.wikipedia.org/wiki/Friday_Night_Lights_(TV_series)>)
 and [One Tree Hill](<https://en.wikipedia.org/wiki/One_Tree_Hill_(TV_series)>).
 
