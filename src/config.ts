@@ -34,11 +34,33 @@ export const config = {
     darkLabel: "Switch to light mode",
   },
 
+  // Notes (short personal notes)
+  notes: {
+    title: "Notes",
+    description:
+      "Short notes to myself: fixes, configs, and things I don't want to relearn.",
+    empty: "No notes yet.",
+  },
+
+  // Now page
+  now: {
+    title: "Now",
+    description: "What I'm up to right now.",
+    lastUpdated: "2026-12-13",
+    sections: [
+      {
+        heading: "Building",
+        items: ["Adding Notes and a now page to the blog."],
+      },
+    ],
+  },
+
   // Navigation labels
   navigation: {
     previous: "Previous",
     next: "Next",
     readMore: "Read more",
     returnBack: "Return back",
+    now: "Now",
   },
 };

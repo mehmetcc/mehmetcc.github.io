@@ -11,9 +11,11 @@ const encodePath = (path: string) =>
 
 const toLastmod = (date: Date) => date.toISOString().split("T")[0];
 
+type SitemapEntry = { loc: string; lastmod: string; priority?: string };
+
 // Pages served from other repos on this domain (GitHub Pages project sites).
 // Bump lastmod here when the sub-site is redeployed.
-const extraPages: { loc: string; lastmod: string }[] = [
+const extraPages: SitemapEntry[] = [
   { loc: "/creatures/", lastmod: "2026-12-12" },
 ];
 
@@ -21,6 +23,13 @@ export const GET: APIRoute = async () => {
   const posts = await getCollection("posts");
   const sortedPosts = [...posts].sort(
     (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+  );
+
+  const notes = await getCollection("notes");
+  const noteDate = (note: (typeof notes)[number]) =>
+    note.data.updatedDate ?? note.data.pubDate;
+  const sortedNotes = [...notes].sort(
+    (a, b) => noteDate(b).getTime() - noteDate(a).getTime(),
   );
 
   const postsPerPage = config.pagination.postsPerPage;
@@ -31,9 +40,7 @@ export const GET: APIRoute = async () => {
   // Collect all unique tags
   const tags = [...new Set(posts.flatMap((post) => post.data.tags || []))];
 
-  const entries: { loc: string; lastmod: string }[] = [
-    { loc: "/", lastmod: siteLastmod },
-  ];
+  const entries: SitemapEntry[] = [{ loc: "/", lastmod: siteLastmod }];
 
   // Add pagination pages for the index
   for (let i = 2; i <= totalPages; i++) {
@@ -45,6 +52,30 @@ export const GET: APIRoute = async () => {
 
   // Add pages hosted outside this repo
   entries.push(...extraPages);
+
+  // Add notes index and individual notes
+  entries.push({
+    loc: "/notes/",
+    lastmod: toLastmod(
+      sortedNotes[0] ? noteDate(sortedNotes[0]) : latestPostDate,
+    ),
+    priority: "0.6",
+  });
+
+  sortedNotes.forEach((note) => {
+    entries.push({
+      loc: encodePath(`/notes/${note.slug}/`),
+      lastmod: toLastmod(noteDate(note)),
+      priority: "0.6",
+    });
+  });
+
+  // Add the now page
+  entries.push({
+    loc: "/now/",
+    lastmod: config.now.lastUpdated,
+    priority: "0.6",
+  });
 
   // Add individual tag pages
   tags.forEach((tag) => {
@@ -79,11 +110,11 @@ export const GET: APIRoute = async () => {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries
   .map(
-    ({ loc, lastmod }) => `  <url>
+    ({ loc, lastmod, priority }) => `  <url>
     <loc>${config.site.url}${loc}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>${loc === "/" ? "1.0" : "0.8"}</priority>
+    <priority>${priority ?? (loc === "/" ? "1.0" : "0.8")}</priority>
   </url>`,
   )
   .join("\n")}

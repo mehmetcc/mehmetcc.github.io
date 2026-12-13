@@ -12,7 +12,9 @@ const { copyright, license } = config.footer;
     </div>
     <p>
       {copyright} Licensed under{' '}
-      <a href={license.url} rel="license noopener noreferrer" target="_blank">{license.text}</a>.
+      <a href={license.url} rel="license noopener noreferrer" target="_blank">{license.text}</a>
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <a href="/now/">{config.navigation.now}</a>
     </p>
   </div>
 </footer>
@@ -40,6 +42,10 @@ const { copyright, license } = config.footer;
   .site-footer a {
     color: inherit;
     text-decoration: underline;
+  }
+
+  .footer-sep {
+    margin: 0 0.25rem;
   }
 
   @media (max-width: 768px) {

@@ -1,0 +1,148 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { config } from "../../config";
+
+const notes = (await getCollection("notes")).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+);
+
+const notesByYear = new Map<number, (typeof notes)[number][]>();
+for (const note of notes) {
+  const year = note.data.pubDate.getFullYear();
+  const yearNotes = notesByYear.get(year) ?? [];
+  yearNotes.push(note);
+  notesByYear.set(year, yearNotes);
+}
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+
+const canonicalURL = new URL("/notes/", config.site.url);
+---
+
+<Layout
+  title={`${config.notes.title} - ${config.site.title}`}
+  description={config.notes.description}
+  canonicalURL={canonicalURL}
+>
+  <article class="notes">
+    <header class="notes-header">
+      <h1>{config.notes.title}</h1>
+      <p class="notes-intro">{config.notes.description}</p>
+    </header>
+
+    {
+      notes.length === 0 ? (
+        <p class="notes-empty">{config.notes.empty}</p>
+      ) : (
+        [...notesByYear.entries()].map(([year, yearNotes]) => (
+          <section class="notes-year">
+            <h2>{year}</h2>
+            <ul class="notes-list">
+              {yearNotes.map((note) => (
+                <li>
+                  <time datetime={note.data.pubDate.toISOString()}>
+                    {formatDate(note.data.pubDate)}
+                  </time>
+                  <a href={`/notes/${note.slug}/`}>{note.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      )
+    }
+  </article>
+</Layout>
+
+<style>
+  .notes {
+    margin: 0 auto;
+  }
+
+  .notes-header {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-gray-medium);
+  }
+
+  .notes-header h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .notes-intro {
+    color: var(--color-gray-dark);
+    margin-bottom: 0;
+  }
+
+  .notes-empty {
+    color: var(--color-subtle);
+  }
+
+  .notes-year {
+    margin-bottom: 2.5rem;
+  }
+
+  .notes-year h2 {
+    font-size: 1.25rem;
+    color: var(--color-gray-dark);
+    margin-bottom: 1rem;
+  }
+
+  .notes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .notes-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-border-soft);
+  }
+
+  .notes-list li:last-child {
+    border-bottom: none;
+  }
+
+  .notes-list time {
+    flex-shrink: 0;
+    width: 4.5rem;
+  }
+
+  .notes-list a {
+    position: relative;
+  }
+
+  .notes-list a::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--color-black);
+    transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .notes-list a:hover::after {
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .notes-header h1 {
+      font-size: 2.25rem;
+    }
+
+    .notes-list li {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+  }
+</style>

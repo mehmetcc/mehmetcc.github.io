@@ -8,7 +8,9 @@
 
 - [Home](https://mehmetcan.io/): Latest posts and blog index.
 - [Categories](https://mehmetcan.io/categories): Browse posts by tag/category.
+- [Notes](https://mehmetcan.io/notes/): Short personal notes: fixes, configs, and how-tos.
 - [Creatures](https://mehmetcan.io/creatures/): A 2003-style indie web pet sanctuary (interactive side project).
+- [Now](https://mehmetcan.io/now/): What I'm up to right now.
 - [RSS Feed](https://mehmetcan.io/rss.xml): Full RSS feed of published posts.
 - [Sitemap](https://mehmetcan.io/sitemap.xml): XML sitemap of all pages.
 

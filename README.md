@@ -19,6 +19,16 @@ needs to import components:
 npm run create-post -- --mdx
 ```
 
+Create a note in `src/content/notes/`, listed under `/notes`:
+
+```bash
+npm run create-note
+```
+
+Notes only take a title and today's date. They have no description or tags, and
+they are not part of the RSS feed or the category index. Pass `--mdx` for an
+`.mdx` note.
+
 In order to run locally:
 
 ```bash

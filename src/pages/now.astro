@@ -1,0 +1,99 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { config } from "../config";
+
+const { title, description, lastUpdated, sections } = config.now;
+
+const canonicalURL = new URL("/now/", config.site.url);
+// Local noon avoids timezone shifts when formatting a plain YYYY-MM-DD date.
+const lastUpdatedDate = new Date(`${lastUpdated}T12:00:00`);
+const lastUpdatedISO = lastUpdatedDate.toISOString();
+const lastUpdatedLabel = lastUpdatedDate.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+
+const visibleSections = sections.filter((section) => section.items.length > 0);
+---
+
+<Layout
+  title={`${title} - ${config.site.title}`}
+  description={description}
+  canonicalURL={canonicalURL}
+>
+  <article class="now">
+    <header class="now-header">
+      <h1>{title}</h1>
+      <p class="now-intro">{description}</p>
+      <p class="now-updated">
+        Last updated <time datetime={lastUpdatedISO}>{lastUpdatedLabel}</time>
+      </p>
+    </header>
+
+    {
+      visibleSections.map((section) => (
+        <section class="now-section">
+          <h2>{section.heading}</h2>
+          <ul>
+            {section.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </article>
+</Layout>
+
+<style>
+  .now {
+    margin: 0 auto;
+  }
+
+  .now-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-gray-medium);
+  }
+
+  .now-header h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .now-intro {
+    color: var(--color-gray-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .now-updated {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-subtle);
+  }
+
+  .now-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .now-section h2 {
+    font-size: 1.375rem;
+  }
+
+  .now-section ul {
+    padding-left: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .now-section li {
+    margin-bottom: 0.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .now-header h1 {
+      font-size: 2.25rem;
+    }
+  }
+</style>

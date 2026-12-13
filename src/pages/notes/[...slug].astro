@@ -1,0 +1,131 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { config } from "../../config";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("notes");
+  return notes.map((note) => ({
+    params: { slug: note.slug },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await note.render();
+
+const canonicalURL = new URL(`/notes/${note.slug}/`, config.site.url);
+const pubDateISO = note.data.pubDate.toISOString();
+const updatedDateISO = note.data.updatedDate?.toISOString();
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+---
+
+<Layout
+  title={`${note.data.title} - ${config.notes.title}`}
+  canonicalURL={canonicalURL}
+>
+  <article class="note">
+    <header class="note-header">
+      <h1>{note.data.title}</h1>
+      <time datetime={pubDateISO}>{formatDate(note.data.pubDate)}</time>
+      {
+        note.data.updatedDate && updatedDateISO && (
+          <p class="note-updated">
+            Updated <time datetime={updatedDateISO}>{formatDate(note.data.updatedDate)}</time>
+          </p>
+        )
+      }
+    </header>
+
+    <div class="note-content">
+      <Content />
+    </div>
+
+    <nav class="note-footer-nav">
+      <a href="/notes/" class="return-back-link">{config.navigation.returnBack}</a>
+    </nav>
+  </article>
+</Layout>
+
+<style>
+  .note {
+    margin: 0 auto;
+  }
+
+  .note-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-gray-medium);
+  }
+
+  .note-header h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .note-header time {
+    display: block;
+  }
+
+  .note-updated {
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--color-subtle);
+  }
+
+  .note-updated time {
+    display: inline;
+  }
+
+  .note-content :global(a) {
+    text-decoration: underline;
+  }
+
+  .note-content :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.5rem auto;
+    border-radius: 6px;
+  }
+
+  .note-footer-nav {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-gray-medium);
+  }
+
+  .return-back-link {
+    position: relative;
+    color: var(--color-black);
+    text-decoration: none;
+  }
+
+  .return-back-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--color-black);
+    transition: width 0.2s ease;
+  }
+
+  .return-back-link:hover::after {
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .note-header h1 {
+      font-size: 2rem;
+    }
+  }
+</style>
