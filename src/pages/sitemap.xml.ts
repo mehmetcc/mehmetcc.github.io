@@ -1,4 +1,4 @@
-import { getCollection } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import type { APIRoute } from "astro";
 import { config } from "../config";
 import { tagToSlug } from "../utils/tags";
@@ -71,11 +71,14 @@ export const GET: APIRoute = async () => {
   });
 
   // Add the now page
-  entries.push({
-    loc: "/now/",
-    lastmod: config.now.lastUpdated,
-    priority: "0.6",
-  });
+  const nowPage = await getEntry("pages", "now");
+  if (nowPage) {
+    entries.push({
+      loc: "/now/",
+      lastmod: toLastmod(nowPage.data.updated),
+      priority: "0.6",
+    });
+  }
 
   // Add individual tag pages
   tags.forEach((tag) => {

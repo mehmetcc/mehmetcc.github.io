@@ -42,19 +42,6 @@ export const config = {
     empty: "No notes yet.",
   },
 
-  // Now page
-  now: {
-    title: "Now",
-    description: "What I'm up to right now.",
-    lastUpdated: "2026-12-13",
-    sections: [
-      {
-        heading: "Building",
-        items: ["Adding Notes and a now page to the blog."],
-      },
-    ],
-  },
-
   // Navigation labels
   navigation: {
     previous: "Previous",

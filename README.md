@@ -29,6 +29,10 @@ Notes only take a title and today's date. They have no description or tags, and
 they are not part of the RSS feed or the category index. Pass `--mdx` for an
 `.mdx` note.
 
+The `/now` page content lives in `src/content/pages/now.md`. Its frontmatter
+`updated` date is rendered on the page and used as the sitemap `lastmod`, so
+bump it whenever you edit the file.
+
 In order to run locally:
 
 ```bash

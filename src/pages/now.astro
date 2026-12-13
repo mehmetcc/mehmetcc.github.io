@@ -1,20 +1,23 @@
 ---
+import { getEntry } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import { config } from "../config";
 
-const { title, description, lastUpdated, sections } = config.now;
+const nowPage = await getEntry("pages", "now");
+if (!nowPage) {
+  throw new Error("Missing src/content/pages/now.md");
+}
+
+const { Content } = await nowPage.render();
+const { title, description, updated } = nowPage.data;
 
 const canonicalURL = new URL("/now/", config.site.url);
-// Local noon avoids timezone shifts when formatting a plain YYYY-MM-DD date.
-const lastUpdatedDate = new Date(`${lastUpdated}T12:00:00`);
-const lastUpdatedISO = lastUpdatedDate.toISOString();
-const lastUpdatedLabel = lastUpdatedDate.toLocaleDateString("en-US", {
+const updatedISO = updated.toISOString();
+const updatedLabel = updated.toLocaleDateString("en-US", {
   year: "numeric",
   month: "long",
   day: "numeric",
 });
-
-const visibleSections = sections.filter((section) => section.items.length > 0);
 ---
 
 <Layout
@@ -27,22 +30,13 @@ const visibleSections = sections.filter((section) => section.items.length > 0);
       <h1>{title}</h1>
       <p class="now-intro">{description}</p>
       <p class="now-updated">
-        Last updated <time datetime={lastUpdatedISO}>{lastUpdatedLabel}</time>
+        Last updated <time datetime={updatedISO}>{updatedLabel}</time>
       </p>
     </header>
 
-    {
-      visibleSections.map((section) => (
-        <section class="now-section">
-          <h2>{section.heading}</h2>
-          <ul>
-            {section.items.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
+    <div class="now-content">
+      <Content />
+    </div>
   </article>
 </Layout>
 
@@ -74,20 +68,21 @@ const visibleSections = sections.filter((section) => section.items.length > 0);
     color: var(--color-subtle);
   }
 
-  .now-section {
-    margin-bottom: 2.5rem;
-  }
-
-  .now-section h2 {
+  .now-content :global(h2) {
     font-size: 1.375rem;
+    margin-top: 2.5rem;
   }
 
-  .now-section ul {
+  .now-content :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .now-content :global(ul) {
     padding-left: 1.5rem;
     margin-bottom: 0;
   }
 
-  .now-section li {
+  .now-content :global(li) {
     margin-bottom: 0.5rem;
   }
 

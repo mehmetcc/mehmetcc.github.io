@@ -9,6 +9,15 @@ const notesCollection = defineCollection({
   }),
 });
 
+const pagesCollection = defineCollection({
+  type: "content",
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    updated: z.date(),
+  }),
+});
+
 const postsCollection = defineCollection({
   type: "content",
   schema: z.object({
@@ -22,4 +31,5 @@ const postsCollection = defineCollection({
 export const collections = {
   posts: postsCollection,
   notes: notesCollection,
+  pages: pagesCollection,
 };
