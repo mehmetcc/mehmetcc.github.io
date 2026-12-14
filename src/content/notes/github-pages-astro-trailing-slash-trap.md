@@ -14,8 +14,8 @@ not indexed"* in Search Console for months.
 
 The fix is to pick one format and make everything agree on it:
 
-- Keep directory builds and add trailing slashes everywhere—canonicals, internal
-  links, and `sitemap.xml`—and optionally set `trailingSlash: "always"` in
-  `astro.config.mjs`.
+- Keep directory builds and add trailing slashes everywhere (canonicals,
+  internal links, and `sitemap.xml`), and optionally set
+  `trailingSlash: "always"` in `astro.config.mjs`.
 - Or switch to `build: { format: "file" }` in `astro.config.mjs` if you prefer
   extensionless URLs without redirects.
