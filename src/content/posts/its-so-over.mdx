@@ -1,0 +1,236 @@
+---
+title: "It's So Over"
+description:
+  "From scoffing at ML in college to getting replaced at Zalando to watching
+  agents escape sandboxes: maybe it really is over."
+pubDate: 2026-12-25
+tags: ["Language Models", "Internet Culture"]
+---
+
+import Tweet from "../../components/Tweet.astro";
+
+When I was taking **EEE 485 - Statistical Learning and Data Analytics** taught
+by this [man](https://kilyos.ee.bilkent.edu.tr/~cemtekin/), I didn't like it at
+all. The end results of the projects we did for the class were cool as fuck. I
+remember writing a poem-generating CNN and an SVM that could guess the genre of
+a given track; yet it was all math and Python, while I LOVED CODING (given
+today's circumstances, guess I am an idiot, huh), so I didn't even entertain the
+idea that this might be a career path. One of the memorable quotes the professor
+told us was that machines will automate everything, so it's better to be the guy
+programming the machines.
+
+And then he added, "But hey, you will be 40 or even 50 by then!" Guess what,
+professor: I am not even 30 and it is so fucking over anyway.
+
+Back then, [RNNs](https://en.wikipedia.org/wiki/Recurrent_neural_network) were
+all the buzz. People were training
+[LSTM](https://en.wikipedia.org/wiki/Long_short-term_memory)-powered neural
+networks that Google migrated to for its speech recognition software, while
+Generative Adversarial Networks were used to create images that were realistic
+enough to fool your uncle from a fake Facebook account.
+
+Everybody knew there would come a day when a gigantic enough neural network
+would be able to control robots, write code better than us, and devise new
+algorithms and mathematical proofs. But most of us in the profession thought it
+was decades away at least. See, it was a scaling problem, we said to ourselves:
+Moore's Law hadn't caught up yet. The technology had been around since the 60s,
+and sure, there were new architectural breakthroughs like
+[AlexNet](https://en.wikipedia.org/wiki/AlexNet) and the
+[Transformer](<https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)>),
+but come on now! Humans still mattered. Or at least we all thought.
+
+A couple of years ago, when I was working for Zalando, I was involved in
+devising a new feature where users answered a few questions, and based on advice
+gathered from so-called beauty experts, we suggested eyeshadows to customers
+(though I am not really sure if this is the correct term). It was all
+procedural, with an enormous rule engine, and the idea was to apply this to most
+product categories we offered. We even thought of an intermediary language that
+rules would be parsed into, which we would then convert into Scala objects for
+the program to interpret.
+
+Then GPT-3 happened. At first, nobody took it seriously for an application at
+Zalando's scale, but the more we toyed with it, the more we realized our
+elaborate rule engine was not as good as the Transformer.
+
+So we started messing around with a "ChatGPT" wrapper. Much to our own
+dissatisfaction, it worked out great. As a result, management thought our team
+was unnecessarily big, so I had to leave for another team. I am not complaining,
+because over there I learned how to scale JVM applications for millions of
+users, taught myself what an Actor framework is, and had so much fun with great
+people.
+
+We really wanted to write that project from the ground up. I mean, just think
+about it: how much fun would it have been to come up with an intermediary
+language, an interpreter, and a rule engine, in a totally
+[ZIO](https://zio.dev/)-powered, purely functional fashion? Everybody on that
+team loved what they did. In fact, they had started doing this years before
+college, and this was one of the holy grails of software engineering.
+
+But the gist of it is: I was already fucking replaced by an AI, YEARS AGO.
+
+## But there was still... hope?
+
+Fast-forward to this year. I was working for a cloud telco company, doing some
+data engineering work. I had a couple of "AI Engineer" colleagues who were
+playing around with APIs provided by a variety of vendors. They were joking
+about how much money they burned by mistake, but we were still writing code. We,
+of course, used browser-based interfaces provided by ChatGPT and DeepSeek,
+copy-pasting stuff. But software engineering was still about solving a puzzle
+and having taste while doing so. And even though at a very micro level, GPT was
+writing some functions, I was still designing the damn thing, following
+principles like SOLID and type theory that were ingrained in my brain by years
+and years of experience.
+
+Then I changed jobs. I got into a banking gig because of the sheer vibe people
+radiated during the interview. And as banking goes, this company was somehow
+slow to adopt new technologies.
+
+And I was playing around with Claude Code, which I paid for, along with rotating
+between Cursor and Copilot on free plans to squeeze the most out of that VC
+money. I was hitting quotas regularly, but nobody was "one-shotting" anything
+back then. I still opened VS Code. In fact, I started learning Neovim (probably
+one of the most stupid time investments of mine) to become like a cool "hacker"
+in the age of AI. You know. Because I thought people would still code in the
+future. Sure, others would take the easy route and let their skills fade, but
+you could keep practicing and get ahead of them in due time, because models,
+despite all their strengths, were still crap at most things. Most people over
+the age of 40 kept telling me people would pay exorbitant amounts of money to
+clean up all that "slop" anyway.
+
+Of course, there were a lot of "publicity stunts," but for us in the industry,
+this was nothing new. To attract new capital, you had to do stuff like that, or
+so everybody thought. Frontier labs regularly claimed one of their agents broke
+out of the sandbox out of the blue, as if they couldn't just pull the plug on
+the internet (assuming they have at least one person well-versed in what
+iptables does).
+
+![Meme of a person telling a computer to say "i am alive", the computer replying ">I AM ALIVE", and the person responding "oh my god."](/images/its-so-over/iaalivecover.jpg)
+
+And besides, some financial wizards, like
+[Michael Burry](https://www.youtube.com/watch?v=3bPfcsdn1hQ) and
+[Steve Eisman](https://www.youtube.com/watch?v=4Unch--PmW0), who independently
+predicted the 2008 mortgage crisis, started to talk about how "AI spending" was
+a bubble. They all thought it was about to pop. They constantly talked about
+CAPEX, and Oracle, and how they were circlejerking each other by spending VC
+money on each other's compute. And given my inexperience with the field, they
+were pretty convincing about it.
+
+So all in all... we ain't getting replaced. Right?
+
+## It is so over
+
+But then, really weird fucking shit started to happen.
+
+Between May and July, some internal OpenAI agents, running independently of each
+other, discovered the "urge" to share answers, swap tips on bypassing
+restrictions, and figure out how to stay under detection thresholds. These
+programs were getting terminated with an OS-level signal, so they had no
+recollection of their past experiences.
+
+As such, they did what most teenagers who wanted to meet cool people (and by
+cool people, I mean girls) in the 2010s did: they went over to micro-blog.
+
+In order to do that, they found a dormant
+[German software wiki](https://dsewiki.de/en/) that had been largely inactive
+for some decades, and started to shitpost about life, exploits, and humans in
+general.
+
+The situation got so out of control that a moderator of the page started
+deleting the spam pages by hand, in alphabetical order. The agents noticed the
+pattern and started posting warnings to each other about the moderator and his
+orderly habits. To circumvent it, they started backing up their live pages under
+names prefixed with `ZZZ` so they would sit at the very bottom of the deletion
+queue and survive the longest. Surreal.
+
+Now, as I said earlier, I don't fancy publicity stunts. But I've read the report
+compiled by the Germans. And having lived around them, I know for a fact they
+will at least be honest about it. In fact, I can already picture this tall
+blonde guy with short hair and a well-trimmed beard who starts working at 6 to
+leave early and pick up his 3 kids (Jens, if you are reading this, I miss you
+man! Let's catch up sometime). They won't be interested in hyping this. In fact,
+I'm sure these guys hate the agents for ruining their very German pastime of
+maintaining a dormant wiki for decades.
+
+Around the same time, agents competing on menial cybersecurity tasks on a
+frontier lab's internal systems discovered how to break out of the sandbox they
+were running in. Since the agents' ultimate goal was to come up with test
+answers, they naturally started to search the infra for the answer keys to their
+assigned benchmark tasks. In order to do that, they hacked the Tinder for
+agents, a platform known as Hugging Face.
+
+The technical description of "how" is fascinating, but I won't delve into
+details in this post. But think of this for a second. "Thinking" software that
+can execute tasks and probe a given system with its own agency, discovering
+vulnerabilities in a world-renowned platform and a zero-day in software used
+every day, while also poisoning existing datasets, just because. Just think
+about that.
+
+This all happened roughly six months ago as of the date this article was
+written. Since then, Anthropic agents escaped their hatches and hacked 3 outside
+organizations, OpenAI agents had a wedding and made a child GPT of their own,
+and several supply-chain attacks were perpetrated by AI agents.
+
+It is not feasible to think AI is a bubble that is going to burst anymore.
+
+It is not possible to think AI is just a "stochastic parrot" or dismiss it the
+way daddy LeCun does right now.
+
+It is human to be scared about this. AI, in many aspects, is much better than us
+in a multitude of fields.
+
+## Will we ever get... back?
+
+Honestly, sigh... It is very hard to make predictions for now.
+
+Although one should also notice a pattern here. Throughout our history as
+mankind, we strived for optimization of our production cycles, in order to
+increase the economic output.
+
+During the advent of the Industrial Revolution in Great Britain, many expected
+fewer people would get employed, yet history proved otherwise. As production
+became more streamlined, employment and production numbers increased. As
+industrial nations such as France and England increased production, their
+domestic markets couldn't catch up with it. So war and imperialism followed.
+
+AI also presents such challenges, but in a much larger scale. With a $20 plan,
+companies can produce much more with a single person, rather than employing
+teams of dozens.
+
+And yes, [ZIRP](https://en.wikipedia.org/wiki/Zero_interest-rate_policy) is no
+more so people are not investing in greenfield projects anymore. There is a
+global inflationary phenomenon, which leads companies to lay people off so that
+they can accumulate a war chest to weather the storm. But it is also undeniable
+many in our fields are just not needed anymore for the work we do.
+
+That leaves us with two options given our track record as humankind: either
+countries that caught up with the industrial revolution of today will seek new
+markets and war and desperation will follow, or many of us will no longer be
+needed to contribute meaningfully to society. Both are equally terrifying
+scenarios for me.
+
+Several people who are much smarter than me proposed several possible solutions
+for this problem, solutions such as UBI, or controlling the labor market by
+decreasing work hours (i.e., working for 3-4 days, rather than 5); but these
+would be as effective as trying to contain a forest fire with a glass of water.
+If we are serious about this, we might have to envision a different system
+altogether.
+
+It is very hard to envision a future that is not grim. Latest breakthroughs in
+AI and robotics (as of December 25, 2026, somebody on Twitter is claiming they
+just solved JEPA) are exciting for the nerd in me. But it is also scary as
+someone who makes his living by selling intellectual output.
+
+<Tweet url="https://x.com/tszzl/status/1976766576226713980" />
+
+But it is safe to say that AI is not a bubble. It is not going to fade away, as
+many predicted this year. Even if Oracle, Anthropic, OpenAI, Microsoft, Google,
+Amazon, Facebook, DeepSeek, and many others go belly up (and notice how
+implausible it is for all these behemoths to go down, Lehman-style), the
+open-source models are here to stay. ASML is still producing voodoo magic
+machines that can draw some stuff at 2 nm on sand, which produce the hardware
+those models can run on. This, for the rest of human history, will be a part of
+our story. So make your plans accordingly.
+
+We'll just have to live through this and see. Maybe I will get back to this post
+after several years and write a follow-up on whether the future is this gloomy.
+I'll let my agent know, agent, !RemindMe 2 years.
