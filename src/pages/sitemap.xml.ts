@@ -17,6 +17,7 @@ type SitemapEntry = { loc: string; lastmod: string; priority?: string };
 // Bump lastmod here when the sub-site is redeployed.
 const extraPages: SitemapEntry[] = [
   { loc: "/creatures/", lastmod: "2026-12-12" },
+  { loc: "/pokedex/", lastmod: "2026-12-28" },
 ];
 
 export const GET: APIRoute = async () => {
